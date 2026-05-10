@@ -372,6 +372,348 @@
   }
   .footer-grid .red { color: var(--red); font-weight: 700; }
 
+  /* ── COST LEDGER ── */
+  .ledger-wrap {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    margin-top: 24px;
+    overflow: hidden;
+  }
+  .ledger-head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 2px solid var(--red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .ledger-head .red { color: var(--red); }
+  .ledger-head .lhl { color: rgba(237, 231, 220, 0.65); }
+  .ledger-actions { display: flex; gap: 8px; align-items: center; }
+  .ledger-fx {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(237, 231, 220, 0.08);
+    border: 1px solid rgba(237, 231, 220, 0.25);
+  }
+  .ledger-fx label { color: rgba(237, 231, 220, 0.65); font-size: 9px; }
+  .ledger-fx input {
+    width: 56px;
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0;
+    text-align: right;
+  }
+  .ledger-fx input:focus { outline: 1px solid var(--red); }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--paper);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn:hover { background: var(--red); color: var(--paper); border-color: var(--red); }
+
+  .ledger-section { border-bottom: 1px solid var(--rule); }
+  .ledger-section:last-child { border-bottom: none; }
+  .ledger-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    background: var(--paper-deep);
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ledger-section-head .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+  .ledger-section-head .badge.locked::before { content: '◉'; color: var(--red); }
+  .ledger-section-head .badge.editable {
+    background: var(--ochre); color: var(--ink);
+  }
+  .ledger-section-head .badge.editable::before { content: '◉'; color: var(--ink); }
+
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+  }
+  .ledger-table th {
+    text-align: left;
+    padding: 12px 22px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+  .ledger-table th.r { text-align: right; }
+  .ledger-table th.c { text-align: center; }
+  .ledger-table td {
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+  .ledger-table tr:last-child td { border-bottom: none; }
+  .ledger-table .item {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .ledger-table .notes { font-size: 12px; color: var(--ink-mid); }
+  .ledger-table .native {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .ledger-table .editable-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--sky);
+    padding: 4px 8px;
+    background: rgba(74, 104, 120, 0.06);
+  }
+  .ledger-table .editable-cell input {
+    width: 56px;
+    background: transparent;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--ink);
+    padding: 0;
+  }
+  .ledger-table .editable-cell input:focus { outline: 1px solid var(--red); }
+  .ledger-table .ccy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-mid);
+    letter-spacing: 0.1em;
+  }
+  .ledger-table .aud {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .ledger-table .type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--ink-mid);
+    text-align: center;
+  }
+  .ledger-remove {
+    background: none;
+    border: none;
+    color: var(--ink-mid);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.4;
+  }
+  .ledger-remove:hover { color: var(--red); opacity: 1; }
+
+  .ledger-tip {
+    padding: 12px 22px;
+    background: var(--paper);
+    border-top: 1px solid var(--rule-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ledger-tip .tip-text::before { content: '▰ '; color: var(--ochre); }
+  .ledger-tip .tip-actions { display: flex; gap: 6px; }
+  .ledger-tip .btn {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+  .ledger-tip .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* Summary stats grid */
+  .ledger-stats {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 2px solid var(--ink);
+  }
+  .ledger-stat {
+    padding: 22px 20px;
+    border-right: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .ledger-stat:last-child { border-right: none; background: var(--ink); color: var(--paper); }
+  .ledger-stat .stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 12px;
+  }
+  .ledger-stat .stat-lbl::before { content: '◉ '; color: var(--red); }
+  .ledger-stat:last-child .stat-lbl { color: rgba(237, 231, 220, 0.6); }
+  .ledger-stat .stat-num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .ledger-stat:last-child .stat-num { color: var(--paper); }
+  .ledger-stat .stat-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+  .ledger-stat:last-child .stat-sub { color: var(--red); }
+
+  /* Bar chart */
+  .ledger-chart {
+    margin-top: 32px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .ledger-chart-head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .ledger-chart-head .red { color: var(--red); }
+  .ledger-chart-body { padding: 22px; }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 60px;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .chart-row:last-child { margin-bottom: 0; }
+  .chart-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .chart-bar-wrap {
+    height: 24px;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .chart-bar {
+    height: 100%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: width 0.5s cubic-bezier(0.16,1,0.3,1);
+    min-width: 60px;
+  }
+  .chart-bar.red { background: var(--red); }
+  .chart-bar.ochre { background: var(--ochre); color: var(--ink); }
+  .chart-bar.sage { background: var(--sage); }
+  .chart-bar.sky { background: var(--sky); }
+  .chart-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .ledger-narrative {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: var(--paper-deep);
+    border-left: 4px solid var(--ink);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .ledger-narrative strong { color: var(--ink); font-weight: 600; }
+
   /* RESPONSIVE */
   @media (max-width: 1100px) {
     .tool-grid { grid-template-columns: repeat(2, 1fr); }
@@ -540,21 +882,21 @@
       <div class="section-ref">3 COMPONENTS</div>
     </div>
     <h2>WHAT THE <span class="red">TEAM</span> RUNS THE CLINIC ON.</h2>
-    <p class="lede">Once a patient has booked, the work that keeps the clinic legal, safe, and well-stocked happens in three pieces of software. One we built ourselves; two are best-in-class third-party tools chosen for compliance and clinician familiarity.</p>
+    <p class="lede">Once a patient has booked, four pieces of software keep the clinic legal, safe, well-stocked and reachable. Two we built ourselves; two are best-in-class third-party tools chosen for compliance and clinician familiarity.</p>
 
-    <div class="tool-grid">
+    <div class="tool-grid tool-grid--quad">
 
       <!-- 02-A · Pharmabackend -->
       <div class="tool-card">
         <div class="tool-head">
           <div>
             <div class="tool-name">Pharmabackend</div>
-            <div class="tool-domain">our pharmaceutical operations brain</div>
+            <div class="tool-domain">pharmaceutical ops brain</div>
           </div>
           <div class="tool-tag in-house">IN-HOUSE</div>
         </div>
         <div class="tool-what">// Wholesale + Inventory + Pharmacy Portal</div>
-        <div class="tool-desc">A B2B portal where dispensing pharmacies see our live S4/S8 cannabis catalogue, check stock, place wholesale orders, and run on credit terms. It's the engine that keeps medication moving from us → pharmacy → patient — without a third-party wholesaler in the middle.</div>
+        <div class="tool-desc">A B2B portal where dispensing pharmacies see our live S4/S8 catalogue, check stock, place wholesale orders, and run on credit terms. The engine that moves medication from us → pharmacy → patient — without a third-party wholesaler in the middle.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
           <div class="tool-why-val">Owning the supply rhythm. Nobody clips our margin or holds our scripts hostage.</div>
@@ -571,14 +913,31 @@
           <div class="tool-tag external">EXTERNAL</div>
         </div>
         <div class="tool-what">// The Doctor's Notebook</div>
-        <div class="tool-desc">Australia's most-used clinical record system. Doctors write consult notes here, generate e-prescriptions, manage medical histories, and stay audit-ready. It's the legal source of truth for every clinical interaction in the clinic.</div>
+        <div class="tool-desc">Australia's most-used clinical record system. Doctors write consult notes, generate e-prescriptions, manage medical histories, and stay audit-ready. The legal source of truth for every clinical interaction.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
           <div class="tool-why-val">It's what real Australian clinics use. Doctors already know it. AHPRA and TGA audits trust it.</div>
         </div>
       </div>
 
-      <!-- 02-C · Compliance & Audit Trail -->
+      <!-- 02-C · Aircall -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Aircall</div>
+            <div class="tool-domain">aircall.io · cloud telephony</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// The Phones, Done Properly</div>
+        <div class="tool-desc">Cloud-based phone system. Call routing, IVR menus, recording, voicemail-to-email, and integration into our patient records. Nurses and doctors take patient calls from a laptop or mobile — no clunky hardware, no missed calls, every conversation logged.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Patients reach us when they need to. Every call is captured against the right patient record.</div>
+        </div>
+      </div>
+
+      <!-- 02-D · Compliance Layer -->
       <div class="tool-card">
         <div class="tool-head">
           <div>
@@ -587,11 +946,11 @@
           </div>
           <div class="tool-tag in-house">IN-HOUSE</div>
         </div>
-        <div class="tool-what">// The Paper Trail That Keeps Us Audit-Ready</div>
-        <div class="tool-desc">Custom workflow built into our apps that handles TGA Authorised Prescriber records, SAS-B notifications, state Schedule 8 permits, monthly quantity limits, interval periods, and the dispensing pharmacy's drug register. Every script we write generates a clean, time-stamped paper trail.</div>
+        <div class="tool-what">// The Audit-Ready Paper Trail</div>
+        <div class="tool-desc">Custom workflow built into our apps. Handles TGA Authorised Prescriber records, SAS-B notifications, state Schedule 8 permits, monthly quantity limits, interval periods, and pharmacy drug-register feeds. Every script generates a clean, time-stamped paper trail.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">In a market where regulators are actively investigating clinics, our paperwork passes an audit on a Tuesday morning.</div>
+          <div class="tool-why-val">Regulators are actively investigating clinics. Our paperwork passes an audit on a Tuesday morning.</div>
         </div>
       </div>
 
@@ -684,11 +1043,210 @@
   </div>
 </section>
 
+<!-- ══════════════ §04 — COST LEDGER ══════════════ -->
+<section style="background: var(--paper-deep);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 04</div>
+      <div class="section-title">// Cost Ledger · Editable &amp; Downloadable</div>
+      <div class="section-ref">2 TABLES · LIVE FX</div>
+    </div>
+    <h2>WHAT IT <span class="red">COSTS.</span> <br><span class="slash">/</span> EDIT &amp; DOWNLOAD.</h2>
+    <p class="lede">Two tables. <strong>Hard costs already incurred</strong> (locked, can't be edited) and <strong>recurring tool subscriptions</strong> (fully editable — change any number, the totals and chart update live). USD amounts auto-convert at the exchange rate in the top right; tap it to update. When you're done modelling, hit <strong>Download CSV</strong> and the spreadsheet drops to your device, ready to open in Excel or Numbers.</p>
+
+    <div class="ledger-wrap">
+      <div class="ledger-head">
+        <span><span class="red">◉</span> COST LEDGER · v01 · GR-CLINIC</span>
+        <div class="ledger-actions">
+          <span class="ledger-fx">
+            <label>FX · 1 USD =</label>
+            <input id="fx" type="number" step="0.01" min="0.5" max="3" value="1.40">
+            <span class="lhl">AUD</span>
+          </span>
+          <button class="btn" data-action="download">⬇ DOWNLOAD CSV</button>
+        </div>
+      </div>
+
+      <!-- A. Hard Costs -->
+      <div class="ledger-section">
+        <div class="ledger-section-head">
+          <span>A. Hard Costs · Already Incurred</span>
+          <span class="badge locked">LOCKED</span>
+        </div>
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Notes</th>
+              <th class="r">Native</th>
+              <th class="r">In AUD</th>
+              <th class="c">Type</th>
+            </tr>
+          </thead>
+          <tbody id="hard-tbody">
+            <tr data-hard data-name="Website build" data-amount="8250" data-ccy="AUD" data-notes="Five clinic sites + initial design and copy. Inc. GST.">
+              <td class="item">Website build</td>
+              <td class="notes">Five clinic sites + initial design and copy. Inc. GST.</td>
+              <td class="native">AUD$8,250.00</td>
+              <td class="aud">$8,250.00</td>
+              <td class="type">ONE-OFF</td>
+            </tr>
+            <tr data-hard data-name="Claude · Initial setup" data-amount="1200" data-ccy="AUD" data-notes="Wired into the build pipeline, prompts, custom workflows.">
+              <td class="item">Claude · Initial setup</td>
+              <td class="notes">Wired into the build pipeline, prompts, custom workflows.</td>
+              <td class="native">AUD$1,200.00</td>
+              <td class="aud">$1,200.00</td>
+              <td class="type">ONE-OFF</td>
+            </tr>
+            <tr data-hard data-name="GitHub Enterprise · Setup" data-amount="399" data-ccy="AUD" data-notes="Org plan provisioning, SSO, repo permissions, code-owner rules.">
+              <td class="item">GitHub Enterprise · Setup</td>
+              <td class="notes">Org plan provisioning, SSO, repo permissions, code-owner rules.</td>
+              <td class="native">AUD$399.00</td>
+              <td class="aud">$399.00</td>
+              <td class="type">ONE-OFF</td>
+            </tr>
+            <tr data-hard data-name="Supabase · Public-facing setup" data-amount="80" data-ccy="USD" data-notes="Production project provisioning, custom domain, SMTP, RLS policy hardening.">
+              <td class="item">Supabase · Public-facing setup</td>
+              <td class="notes">Production project provisioning, custom domain, SMTP, RLS policy hardening.</td>
+              <td class="native">USD$80.00</td>
+              <td class="aud">$112.00</td>
+              <td class="type">ONE-OFF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- B. Recurring -->
+      <div class="ledger-section">
+        <div class="ledger-section-head">
+          <span>B. Recurring Monthly · Tool Subscriptions</span>
+          <span class="badge editable">EDITABLE</span>
+        </div>
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Notes</th>
+              <th class="r">Per Month</th>
+              <th class="c">Currency</th>
+              <th class="r">In AUD</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rec-tbody">
+            <tr data-name="Supabase" data-notes="Database, auth, file storage. Pro tier after free trial.">
+              <td class="item">Supabase</td>
+              <td class="notes">Database, auth, file storage. Pro tier after free trial.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="USD" value="120" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">USD</td>
+              <td class="aud">$168.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="Vercel" data-notes="Hosting + global delivery. ~$80 first month, ~$50 ongoing with sites parked.">
+              <td class="item">Vercel</td>
+              <td class="notes">Hosting + global delivery. ~$80 first month, ~$50 ongoing with sites parked.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="USD" value="50" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">USD</td>
+              <td class="aud">$70.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="GitHub" data-notes="Org plan + Copilot seats. Founders can fork the org &amp; share repos.">
+              <td class="item">GitHub</td>
+              <td class="notes">Org plan + Copilot seats. Founders can fork the org &amp; share repos.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="AUD" value="400" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">AUD</td>
+              <td class="aud">$400.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="Claude" data-notes="Hyper-fast app + site edits, marketing copy. $200–300/mo range. Biggest leverage tool.">
+              <td class="item">Claude</td>
+              <td class="notes">Hyper-fast app + site edits, marketing copy. $200–300/mo range. Biggest leverage tool.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="AUD" value="250" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">AUD</td>
+              <td class="aud">$250.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="Practice Mgmt SW" data-notes="Best Practice / Cliniko / Halaxy — pick one. Estimate at 4 prescribers.">
+              <td class="item">Practice Mgmt SW</td>
+              <td class="notes">Best Practice / Cliniko / Halaxy — pick one. Estimate at 4 prescribers.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="AUD" value="450" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">AUD</td>
+              <td class="aud">$450.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="VOIP / Phones" data-notes="Aircall / Nextiva / RingCentral. Estimate at 3 seats.">
+              <td class="item">VOIP / Phones</td>
+              <td class="notes">Aircall / Nextiva / RingCentral. Estimate at 3 seats.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="USD" value="90" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">USD</td>
+              <td class="aud">$126.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+            <tr data-name="Domains &amp; SSL" data-notes="5 .clinic domains + email forwarding. Annual fees averaged.">
+              <td class="item">Domains &amp; SSL</td>
+              <td class="notes">5 .clinic domains + email forwarding. Annual fees averaged.</td>
+              <td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="AUD" value="30" step="1"></span></td>
+              <td class="ccy" style="text-align: center;">AUD</td>
+              <td class="aud">$30.00</td>
+              <td><button class="ledger-remove" aria-label="Remove">×</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ledger-tip">
+          <span class="tip-text">Tip: edit any blue-bordered cell. Add or remove rows as needed.</span>
+          <span class="tip-actions">
+            <button class="btn" data-action="add-row">+ ADD ROW</button>
+            <button class="btn" data-action="reset">↺ RESET</button>
+            <button class="btn" data-action="download">⬇ DOWNLOAD CSV</button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary stats -->
+    <div class="ledger-stats">
+      <div class="ledger-stat">
+        <div class="stat-lbl">Hard Costs Incurred</div>
+        <div class="stat-num" id="stat-hard">$9,961</div>
+        <div class="stat-sub">AUD · One-off</div>
+      </div>
+      <div class="ledger-stat">
+        <div class="stat-lbl">Recurring Per Month</div>
+        <div class="stat-num" id="stat-monthly">$1,494</div>
+        <div class="stat-sub">AUD · Monthly</div>
+      </div>
+      <div class="ledger-stat">
+        <div class="stat-lbl">Recurring Per Year</div>
+        <div class="stat-num" id="stat-yearly">$17,928</div>
+        <div class="stat-sub">AUD · Annual</div>
+      </div>
+      <div class="ledger-stat">
+        <div class="stat-lbl">Year One Total</div>
+        <div class="stat-num" id="stat-yr1">$27,889</div>
+        <div class="stat-sub">AUD · Hard + 12mo</div>
+      </div>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="ledger-chart">
+      <div class="ledger-chart-head">
+        <span><span class="red">◉</span> MONTHLY RECURRING · BY TOOL</span>
+        <span>RECURRING (AUD/MONTH)</span>
+      </div>
+      <div class="ledger-chart-body" id="chart-body"></div>
+    </div>
+
+    <div class="ledger-narrative">
+      <strong>What this represents:</strong> the actual baseline cost of running the technical operation, separate from any engagement retainer. The hard costs (now <strong>~$9,961 AUD</strong>) are already in. The monthly recurring is what keeps the lights on across the entire clinic family — practice management, hosting, telephony, AI tooling, and the data layer. Practice Management and VOIP figures are estimates; swap in real quotes once vendors are locked and the spreadsheet recalculates instantly.
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════ CLOSING ══════════════ -->
 <section class="closing">
   <div class="container">
     <div class="section-header">
-      <div class="section-num"><span class="red">§</span> 04</div>
+      <div class="section-num"><span class="red">§</span> 05</div>
       <div class="section-title">// Closing · Why It All Fits</div>
       <div class="section-ref">END OF DOC</div>
     </div>
@@ -724,5 +1282,211 @@
   </div>
 </footer>
 
+<script>
+(function() {
+  const fxInput = document.getElementById('fx');
+  const recTbody = document.getElementById('rec-tbody');
+  const hardTbody = document.getElementById('hard-tbody');
+  const chartBody = document.getElementById('chart-body');
+
+  // Snapshot defaults so reset works
+  const defaults = {
+    fx: parseFloat(fxInput.value),
+    rec: Array.from(recTbody.querySelectorAll('tr')).map(tr => {
+      const input = tr.querySelector('input[data-recurring]');
+      return {
+        name: tr.dataset.name,
+        notes: tr.dataset.notes || '',
+        value: input ? parseFloat(input.value) : 0,
+        ccy: input ? input.dataset.ccy : 'AUD',
+      };
+    }),
+  };
+
+  function aud(amount, ccy, fx) {
+    return ccy === 'USD' ? amount * fx : amount;
+  }
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-AU');
+  }
+  function fmt2(n) {
+    return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtNative(n, ccy) {
+    return ccy + '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function recompute() {
+    const fx = parseFloat(fxInput.value) || defaults.fx;
+
+    // Hard costs
+    let hardTotal = 0;
+    hardTbody.querySelectorAll('tr').forEach(tr => {
+      const native = parseFloat(tr.dataset.amount);
+      const ccy = tr.dataset.ccy || 'AUD';
+      const audVal = aud(native, ccy, fx);
+      hardTotal += audVal;
+      tr.querySelector('.aud').textContent = fmt2(audVal);
+      tr.querySelector('.native').textContent = fmtNative(native, ccy);
+    });
+
+    // Recurring
+    let monthlyTotal = 0;
+    const items = [];
+    recTbody.querySelectorAll('tr').forEach(tr => {
+      const input = tr.querySelector('input[data-recurring]');
+      if (!input) return;
+      const native = parseFloat(input.value) || 0;
+      const ccy = input.dataset.ccy || 'AUD';
+      const audVal = aud(native, ccy, fx);
+      tr.querySelector('.aud').textContent = fmt2(audVal);
+      monthlyTotal += audVal;
+      items.push({ name: tr.dataset.name.replace(/&amp;/g, '&'), value: audVal });
+    });
+
+    // Stats
+    document.getElementById('stat-hard').textContent = fmt(hardTotal);
+    document.getElementById('stat-monthly').textContent = fmt(monthlyTotal);
+    document.getElementById('stat-yearly').textContent = fmt(monthlyTotal * 12);
+    document.getElementById('stat-yr1').textContent = fmt(hardTotal + monthlyTotal * 12);
+
+    // Chart
+    items.sort((a, b) => b.value - a.value);
+    const maxVal = Math.max(...items.map(i => i.value), 1);
+    const colors = ['red', 'ink', 'ochre', 'sage', 'sky', 'ink', 'ink', 'ink', 'ink', 'ink'];
+    chartBody.innerHTML = items.map((item, i) => {
+      const pct = monthlyTotal > 0 ? Math.round((item.value / monthlyTotal) * 100) : 0;
+      const widthPct = (item.value / maxVal) * 100;
+      const color = colors[i] || 'ink';
+      const safeName = item.name.replace(/</g, '&lt;');
+      return '<div class="chart-row">' +
+        '<div class="chart-name">' + safeName + '</div>' +
+        '<div class="chart-bar-wrap"><div class="chart-bar ' + color + '" style="width: ' + widthPct + '%;">' + fmt(item.value) + '</div></div>' +
+        '<div class="chart-pct">' + pct + '%</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function attachRowListeners(tr) {
+    const input = tr.querySelector('input[data-recurring]');
+    if (input) input.addEventListener('input', recompute);
+    const removeBtn = tr.querySelector('.ledger-remove');
+    if (removeBtn) {
+      removeBtn.addEventListener('click', () => {
+        tr.remove();
+        recompute();
+      });
+    }
+  }
+
+  // Initial wiring
+  fxInput.addEventListener('input', recompute);
+  recTbody.querySelectorAll('tr').forEach(attachRowListeners);
+
+  // Add Row
+  document.querySelectorAll('[data-action="add-row"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      tr.dataset.name = 'New Tool';
+      tr.dataset.notes = '';
+      tr.innerHTML =
+        '<td class="item" contenteditable="true" data-field="name">New Tool</td>' +
+        '<td class="notes" contenteditable="true" data-field="notes">Click to edit notes</td>' +
+        '<td class="native"><span class="editable-cell"><input type="number" data-recurring data-ccy="AUD" value="0" step="1"></span></td>' +
+        '<td class="ccy" style="text-align: center;">AUD</td>' +
+        '<td class="aud">$0.00</td>' +
+        '<td><button class="ledger-remove" aria-label="Remove">×</button></td>';
+      recTbody.appendChild(tr);
+
+      // Sync editable text fields back to dataset on blur
+      tr.querySelectorAll('[contenteditable]').forEach(el => {
+        el.addEventListener('blur', () => {
+          if (el.dataset.field === 'name') tr.dataset.name = el.textContent.trim() || 'Unnamed';
+          if (el.dataset.field === 'notes') tr.dataset.notes = el.textContent.trim();
+          recompute();
+        });
+      });
+
+      attachRowListeners(tr);
+      recompute();
+    });
+  });
+
+  // Reset
+  document.querySelectorAll('[data-action="reset"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      fxInput.value = defaults.fx;
+      // Remove any extra rows beyond defaults
+      const rows = Array.from(recTbody.querySelectorAll('tr'));
+      rows.forEach((tr, i) => {
+        if (i >= defaults.rec.length) {
+          tr.remove();
+        } else {
+          const def = defaults.rec[i];
+          const input = tr.querySelector('input[data-recurring]');
+          if (input) input.value = def.value;
+        }
+      });
+      recompute();
+    });
+  });
+
+  // CSV download
+  document.querySelectorAll('[data-action="download"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fx = parseFloat(fxInput.value) || defaults.fx;
+      let csv = 'Section,Item,Notes,Native Amount,Currency,AUD,Type\n';
+
+      hardTbody.querySelectorAll('tr').forEach(tr => {
+        const native = parseFloat(tr.dataset.amount);
+        const ccy = tr.dataset.ccy || 'AUD';
+        const audVal = aud(native, ccy, fx);
+        const item = (tr.dataset.name || '').replace(/"/g, '""');
+        const notes = (tr.dataset.notes || '').replace(/"/g, '""');
+        csv += '"Hard Costs","' + item + '","' + notes + '",' + native + ',' + ccy + ',' + audVal.toFixed(2) + ',ONE-OFF\n';
+      });
+
+      recTbody.querySelectorAll('tr').forEach(tr => {
+        const input = tr.querySelector('input[data-recurring]');
+        if (!input) return;
+        const native = parseFloat(input.value) || 0;
+        const ccy = input.dataset.ccy || 'AUD';
+        const audVal = aud(native, ccy, fx);
+        const item = (tr.dataset.name || '').replace(/&amp;/g, '&').replace(/"/g, '""');
+        const notes = (tr.dataset.notes || '').replace(/&amp;/g, '&').replace(/"/g, '""');
+        csv += '"Recurring Monthly","' + item + '","' + notes + '",' + native + ',' + ccy + ',' + audVal.toFixed(2) + ',MONTHLY\n';
+      });
+
+      // Totals
+      let hardTotal = 0;
+      hardTbody.querySelectorAll('tr').forEach(tr => {
+        hardTotal += aud(parseFloat(tr.dataset.amount), tr.dataset.ccy || 'AUD', fx);
+      });
+      let monthlyTotal = 0;
+      recTbody.querySelectorAll('input[data-recurring]').forEach(input => {
+        monthlyTotal += aud(parseFloat(input.value) || 0, input.dataset.ccy || 'AUD', fx);
+      });
+      csv += '\n"TOTALS","","","","","",""\n';
+      csv += '"Hard Costs (One-off)","","","","","' + hardTotal.toFixed(2) + '",""\n';
+      csv += '"Recurring Monthly","","","","","' + monthlyTotal.toFixed(2) + '",""\n';
+      csv += '"Recurring Annual","","","","","' + (monthlyTotal * 12).toFixed(2) + '",""\n';
+      csv += '"Year One Total","","","","","' + (hardTotal + monthlyTotal * 12).toFixed(2) + '",""\n';
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gr-clinic-costs-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  });
+
+  // Initial render
+  recompute();
+})();
+</script>
 </body>
 </html>
