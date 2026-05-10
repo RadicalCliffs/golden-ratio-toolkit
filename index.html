@@ -202,13 +202,47 @@
   .tool-card:nth-child(3n) { border-right: none; }
   .tool-card:nth-last-child(-n+3) { border-bottom: none; }
 
-  /* 4-column variant (used in §03) */
+  /* 4-column variant (used in §01, §02, §03) */
   .tool-grid--quad { grid-template-columns: repeat(4, 1fr); }
   .tool-grid--quad .tool-card { padding: 26px 22px 22px; }
   .tool-grid--quad .tool-card:nth-child(3n) { border-right: 1px solid var(--rule); }
   .tool-grid--quad .tool-card:nth-child(4n) { border-right: none; }
   .tool-grid--quad .tool-card:nth-last-child(-n+4) { border-bottom: none; }
   .tool-grid--quad .tool-name { font-size: 20px; }
+
+  /* Split-face card (used for Pharmabackend showing Portal + Admin) */
+  .tool-face {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper-deep);
+    border-left: 3px solid var(--ink);
+    position: relative;
+  }
+  .tool-face + .tool-face { margin-top: 8px; }
+  .tool-face.face-admin { border-left-color: var(--red); }
+  .tool-face-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tool-face.face-admin .tool-face-lbl { color: var(--red); }
+  .tool-face-lbl::before {
+    content: '▸';
+    font-size: 10px;
+  }
+  .tool-face-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .tool-face-desc strong { font-weight: 600; color: var(--ink); }
 
   .tool-card::before {
     content: '';
@@ -808,9 +842,9 @@
       <div class="section-ref">3 COMPONENTS</div>
     </div>
     <h2>WHAT THE <span class="red">PATIENT</span> ACTUALLY USES.</h2>
-    <p class="lede">A patient never sees Best Practice. They never see Supabase. They land on a website, do a 2-minute eligibility quiz, talk to a nurse, then a doctor. <strong>At launch we run one clinic — goldenratio.clinic.</strong> Four sister clinics are built and held in reserve, ready to roll out once the active patient book and clinical capacity earn the right to scale.</p>
+    <p class="lede">A patient never sees Best Practice. They never see Supabase. They land on a website, do a 2-minute eligibility quiz, create an account, talk to a nurse, then a doctor. <strong>At launch we run one clinic — goldenratio.clinic.</strong> Four sister clinics are built and held in reserve, ready to roll out once the active patient book and clinical capacity earn the right to scale.</p>
 
-    <div class="tool-grid">
+    <div class="tool-grid tool-grid--quad">
 
       <!-- 01-A · Parent clinic -->
       <div class="tool-card">
@@ -852,7 +886,24 @@
         </div>
       </div>
 
-      <!-- 01-C · Shared journey -->
+      <!-- 01-C · Patient Login & Account -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Patient Login</div>
+            <div class="tool-domain">one account, every site</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// Their Account. Their Records.</div>
+        <div class="tool-desc">Every patient creates one secure account at sign-up — name, contact, ID verification, Medicare details. From inside that account they can see <strong>upcoming consults, past scripts, follow-up dates, dispensing history, and message the nurse.</strong> The same login works whether they entered via goldenratio.clinic or any future sister site.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Patient autonomy. They see what we see, when they need to. One identity, one record.</div>
+        </div>
+      </div>
+
+      <!-- 01-D · Shared journey -->
       <div class="tool-card">
         <div class="tool-head">
           <div>
@@ -862,7 +913,7 @@
           <div class="tool-tag in-house">IN-HOUSE</div>
         </div>
         <div class="tool-what">// The Journey From Click to Care</div>
-        <div class="tool-desc">No matter which site a patient enters from, the journey is the same: <strong>quiz → nurse pre-screen → free doctor consult → e-prescription → pharmacy dispense → follow-ups.</strong> Built once, runs everywhere. Patient data flows into one shared backend so every clinician sees the full picture.</div>
+        <div class="tool-desc">No matter which site a patient enters from, the journey is the same: <strong>quiz → sign-up → nurse pre-screen → free doctor consult → e-prescription → pharmacy dispense → follow-ups.</strong> Built once, runs everywhere. Patient data flows into one shared backend so every clinician sees the full picture.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
           <div class="tool-why-val">Many front doors only work if the care behind them is identical. The flow makes sure it is.</div>
@@ -886,20 +937,31 @@
 
     <div class="tool-grid tool-grid--quad">
 
-      <!-- 02-A · Pharmabackend -->
+      <!-- 02-A · Pharmabackend (split-face card) -->
       <div class="tool-card">
         <div class="tool-head">
           <div>
             <div class="tool-name">Pharmabackend</div>
-            <div class="tool-domain">pharmaceutical ops brain</div>
+            <div class="tool-domain">one platform · two faces</div>
           </div>
           <div class="tool-tag in-house">IN-HOUSE</div>
         </div>
-        <div class="tool-what">// Wholesale + Inventory + Pharmacy Portal</div>
-        <div class="tool-desc">A B2B portal where dispensing pharmacies see our live S4/S8 catalogue, check stock, place wholesale orders, and run on credit terms. The engine that moves medication from us → pharmacy → patient — without a third-party wholesaler in the middle.</div>
+        <div class="tool-what">// Wholesale + Inventory + Operations</div>
+        <div class="tool-desc">The engine that moves medication from us → pharmacy → patient, without a third-party wholesaler in the middle. Same codebase, but two completely different views depending on who logs in.</div>
+
+        <div class="tool-face">
+          <div class="tool-face-lbl">Pharmacy Portal · pharmacies log in</div>
+          <div class="tool-face-desc">Live S4/S8 catalogue, real-time stock levels, wholesale ordering, credit-facility status, dispense reconciliation. <strong>The view a pharmacy sees</strong> when it's restocking from us.</div>
+        </div>
+
+        <div class="tool-face face-admin">
+          <div class="tool-face-lbl">Admin Dashboard · our team logs in</div>
+          <div class="tool-face-desc">The operations control room. Live inventory levels across SKUs, incoming pharmacy orders, credit balances, dispense events, batch / expiry tracking, and reconciliation reports. <strong>The view our team sees</strong> when running the pharmaceutical side day to day.</div>
+        </div>
+
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">Owning the supply rhythm. Nobody clips our margin or holds our scripts hostage.</div>
+          <div class="tool-why-val">Owning the supply rhythm — and the visibility. Nobody clips our margin, nobody hides our numbers.</div>
         </div>
       </div>
 
