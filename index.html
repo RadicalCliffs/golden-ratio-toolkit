@@ -202,6 +202,14 @@
   .tool-card:nth-child(3n) { border-right: none; }
   .tool-card:nth-last-child(-n+3) { border-bottom: none; }
 
+  /* 4-column variant (used in §03) */
+  .tool-grid--quad { grid-template-columns: repeat(4, 1fr); }
+  .tool-grid--quad .tool-card { padding: 26px 22px 22px; }
+  .tool-grid--quad .tool-card:nth-child(3n) { border-right: 1px solid var(--rule); }
+  .tool-grid--quad .tool-card:nth-child(4n) { border-right: none; }
+  .tool-grid--quad .tool-card:nth-last-child(-n+4) { border-bottom: none; }
+  .tool-grid--quad .tool-name { font-size: 20px; }
+
   .tool-card::before {
     content: '';
     position: absolute;
@@ -422,7 +430,7 @@
 
     <h1 class="hero-title">
       ONE FAMILY.<br>
-      <span class="slash">/</span> NINE APPS.<br>
+      <span class="slash">/</span> ONE FLOW.<br>
       <span class="red">ONE PATIENT JOURNEY.</span>
     </h1>
 
@@ -433,12 +441,12 @@
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="num">9</span>
-          <span class="lbl">Apps in the family</span>
+          <span class="num">1</span>
+          <span class="lbl">Live clinic at launch</span>
         </div>
         <div class="hero-stat">
-          <span class="num">7</span>
-          <span class="lbl">Built in-house</span>
+          <span class="num">4</span>
+          <span class="lbl">Sister clinics planned</span>
         </div>
         <div class="hero-stat">
           <span class="num">1</span>
@@ -458,7 +466,7 @@
       <div class="section-ref">3 COMPONENTS</div>
     </div>
     <h2>WHAT THE <span class="red">PATIENT</span> ACTUALLY USES.</h2>
-    <p class="lede">A patient never sees Best Practice. They never see Supabase. They land on one of <strong>six websites</strong> we built — pick the one that speaks their language, do a 2-minute eligibility quiz, talk to a nurse, then a doctor. That's it. Here's what each piece does.</p>
+    <p class="lede">A patient never sees Best Practice. They never see Supabase. They land on a website, do a 2-minute eligibility quiz, talk to a nurse, then a doctor. <strong>At launch we run one clinic — goldenratio.clinic.</strong> Four sister clinics are built and held in reserve, ready to roll out once the active patient book and clinical capacity earn the right to scale.</p>
 
     <div class="tool-grid">
 
@@ -467,15 +475,15 @@
         <div class="tool-head">
           <div>
             <div class="tool-name">Golden Ratio Clinic</div>
-            <div class="tool-domain">goldenratio.clinic · the parent</div>
+            <div class="tool-domain">goldenratio.clinic · launching first</div>
           </div>
-          <div class="tool-tag in-house">IN-HOUSE</div>
+          <div class="tool-tag in-house">LIVE</div>
         </div>
         <div class="tool-what">// Front-Door Website (Flagship)</div>
-        <div class="tool-desc">The main website. Calm, trustworthy, written for an adult who doesn't want to be marketed to. New patients land here, read what we do, take the quiz, and book a <strong>free</strong> consult with a doctor. This is the canonical brand — what our referrers and search results point at.</div>
+        <div class="tool-desc">The main website and the only patient-facing clinic at launch. Calm, trustworthy, written for an adult who doesn't want to be marketed to. New patients land here, read what we do, take the eligibility quiz, and book a <strong>free</strong> consult with a doctor. This is the canonical brand — what referrers and search results point at on day one.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">One serious, professional front door for everyone who already knows what they're looking for.</div>
+          <div class="tool-why-val">One serious, professional front door. Prove the clinical model on this site first; expand only when ready.</div>
         </div>
       </div>
 
@@ -484,22 +492,21 @@
         <div class="tool-head">
           <div>
             <div class="tool-name">The Sisters</div>
-            <div class="tool-domain">5 themed sister clinics</div>
+            <div class="tool-domain">4 named + 1 TBA · planned roll-out</div>
           </div>
-          <div class="tool-tag in-house">IN-HOUSE</div>
+          <div class="tool-tag external" style="color: var(--ochre);">PLANNED</div>
         </div>
         <div class="tool-what">// Front-Doors for Specific Communities</div>
-        <div class="tool-desc">Same clinical service underneath, but each site is written in the voice of a specific patient community. Someone hunting for help with insomnia at 2am should land on a site that sounds like it gets them — not corporate stock photos and forced smiles.</div>
+        <div class="tool-desc">Same clinical service underneath, but each site is written in the voice of a specific patient community. Someone hunting for help with insomnia at 2am should land on a site that sounds like it gets them — not corporate stock photos and forced smiles. <strong>Built and shelved</strong>, ready to deploy once goldenratio.clinic is at capacity.</div>
         <div class="sister-list">
-          <div class="sister-pill">Neko</div>
-          <div class="sister-pill">Casa</div>
-          <div class="sister-pill">Lickies</div>
-          <div class="sister-pill">Wealth<br>Monday</div>
-          <div class="sister-pill">Quiet<br>Hours</div>
+          <div class="sister-pill">onelove<br>.clinic</div>
+          <div class="sister-pill">jahman<br>.clinic</div>
+          <div class="sister-pill">quiet<br>.clinic</div>
+          <div class="sister-pill" style="background: var(--paper-deep); color: var(--ink-mid); border: 1px dashed var(--rule);">TBA</div>
         </div>
         <div class="tool-why" style="margin-top: 18px;">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">A patient finds you when the language matches their life. Five doors, one clinic.</div>
+          <div class="tool-why-val">Patients find you when the language matches their life. One brand can't speak to everyone.</div>
         </div>
       </div>
 
@@ -508,7 +515,7 @@
         <div class="tool-head">
           <div>
             <div class="tool-name">Patient Flow</div>
-            <div class="tool-domain">shared across all 6 sites</div>
+            <div class="tool-domain">shared across every site</div>
           </div>
           <div class="tool-tag in-house">IN-HOUSE</div>
         </div>
@@ -516,7 +523,7 @@
         <div class="tool-desc">No matter which site a patient enters from, the journey is the same: <strong>quiz → nurse pre-screen → free doctor consult → e-prescription → pharmacy dispense → follow-ups.</strong> Built once, runs everywhere. Patient data flows into one shared backend so every clinician sees the full picture.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">Six front doors don't matter if the care isn't consistent. The flow makes sure it is.</div>
+          <div class="tool-why-val">Many front doors only work if the care behind them is identical. The flow makes sure it is.</div>
         </div>
       </div>
 
@@ -601,9 +608,9 @@
       <div class="section-ref">3 COMPONENTS</div>
     </div>
     <h2>WHAT MAKES <span class="red">EVERYTHING</span> ACTUALLY WORK.</h2>
-    <p class="lede">Three pieces of infrastructure sit underneath the whole stack. They're invisible to patients and largely invisible to the clinical team — but every patient interaction, every prescription, every site update flows through them.</p>
+    <p class="lede">Four pieces of infrastructure sit underneath the whole stack. They're invisible to patients and largely invisible to the clinical team — but every patient interaction, every prescription, every site update, and every line of code flows through them.</p>
 
-    <div class="tool-grid">
+    <div class="tool-grid tool-grid--quad">
 
       <!-- 03-A · Supabase -->
       <div class="tool-card">
@@ -615,10 +622,10 @@
           <div class="tool-tag external">EXTERNAL</div>
         </div>
         <div class="tool-what">// The Memory of the Clinic</div>
-        <div class="tool-desc">Where every patient record, intake form, screening question, follow-up, and dispense event is stored. Also handles patient logins. <strong>One backend, many front-doors</strong> — every site in the family talks to the same Supabase, so a patient's record is the same whether they came in via Neko or Quiet Hours.</div>
+        <div class="tool-desc">Where every patient record, intake form, screening question, follow-up, and dispense event is stored. Also handles patient logins. <strong>One backend, many front-doors</strong> — every clinic site in the family talks to the same Supabase, so a patient's record is the same regardless of which door they walked through.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">Open-source, encrypted at rest, hosted in compliant regions. Fast to build on, no vendor lock-in.</div>
+          <div class="tool-why-val">Open-source, encrypted at rest, hosted in compliant regions. No vendor lock-in.</div>
         </div>
       </div>
 
@@ -635,7 +642,7 @@
         <div class="tool-desc">Every code change deploys automatically. Every change gets a private preview URL before going live, so we can test changes safely. A global CDN means a patient in Perth loads a site as fast as one in Sydney. Each clinic site has its own Vercel project.</div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">Zero-friction deploys. We ship improvements in minutes, not weeks. Roll back in one click if needed.</div>
+          <div class="tool-why-val">Zero-friction deploys. Ship improvements in minutes. Roll back in one click.</div>
         </div>
       </div>
 
@@ -653,6 +660,23 @@
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
           <div class="tool-why-val">Industry standard. Free at our scale. Any developer we hire already knows it.</div>
+        </div>
+      </div>
+
+      <!-- 03-D · Claude -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Claude</div>
+            <div class="tool-domain">anthropic.com · AI pair-builder</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// The Force-Multiplier on the Team</div>
+        <div class="tool-desc">Anthropic's AI assistant. Sits alongside our team to write code, draft patient-facing copy, research regulatory requirements (TGA, AHPRA, state S8), and prototype features at the speed of a much larger team. Think of it as a senior engineer + senior copywriter on call, 24/7.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">A small clinic team punches well above its weight. Quality stays high; we ship in days what would otherwise take weeks.</div>
         </div>
       </div>
 
