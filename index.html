@@ -210,6 +210,28 @@
   .tool-grid--quad .tool-card:nth-last-child(-n+4) { border-bottom: none; }
   .tool-grid--quad .tool-name { font-size: 20px; }
 
+  /* Inline tool callout (e.g. GitHub setup-cost banner) */
+  .tool-callout {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    border-left: 3px solid var(--red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .tool-callout .price {
+    color: var(--red);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 2px;
+    letter-spacing: 0.14em;
+  }
+
   /* Split-face card (used for Pharmabackend showing Portal + Admin) */
   .tool-face {
     margin-top: 14px;
@@ -1067,20 +1089,24 @@
         </div>
       </div>
 
-      <!-- 03-C · GitHub -->
+      <!-- 03-C · GitHub Enterprise -->
       <div class="tool-card">
         <div class="tool-head">
           <div>
-            <div class="tool-name">GitHub</div>
+            <div class="tool-name">GitHub Enterprise</div>
             <div class="tool-domain">github.com · code &amp; history</div>
           </div>
           <div class="tool-tag external">EXTERNAL</div>
         </div>
         <div class="tool-what">// Where Every Line of Code Lives</div>
         <div class="tool-desc">Every app in the family has its own repository. Every change to every site is recorded — who made it, when, and why. If a developer leaves, the work doesn't. If something breaks, we can see exactly what changed and roll it back.</div>
+        <div class="tool-callout">
+          <span class="price">$399 one-time setup</span>
+          The hub of the entire clinic codebase
+        </div>
         <div class="tool-why">
           <div class="tool-why-lbl">WHY</div>
-          <div class="tool-why-val">Industry standard. Free at our scale. Any developer we hire already knows it.</div>
+          <div class="tool-why-val">Industry standard. Audit-ready version control. Every developer we'd ever hire already knows it.</div>
         </div>
       </div>
 
