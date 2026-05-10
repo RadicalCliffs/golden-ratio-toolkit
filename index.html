@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE TOOLKIT / GOLDEN RATIO CLINICS</title>
+<meta name="description" content="A plain-English overview of every app and tool inside the Golden Ratio Clinics & pharmaceutical family — what each one is for, and why we chose it.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ede7dc;
+    --paper-deep: #e0d9c7;
+    --ink: #141410;
+    --ink-soft: #2d2c27;
+    --ink-mid: #5a574d;
+    --ink-faint: #8a877d;
+    --red: #c73a20;
+    --ochre: #d4932f;
+    --sage: #5a6a4a;
+    --sky: #4a6878;
+    --rule: rgba(20, 20, 16, 0.22);
+    --rule-soft: rgba(20, 20, 16, 0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: -1;
+    background-image:
+      linear-gradient(to right, rgba(20,20,16,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20,20,16,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none; opacity: 0.3; z-index: 1000;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 12px 24px;
+    background: var(--ink); color: var(--paper);
+    border-bottom: 2px solid var(--red);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .topbar-left, .topbar-right { display: flex; gap: 20px; align-items: center; }
+  .topbar-right { color: rgba(237, 231, 220, 0.7); }
+  .topbar-brand { color: var(--red); font-weight: 700; }
+  .pulse-dot {
+    display: inline-block; width: 6px; height: 6px;
+    background: var(--red); border-radius: 50%; margin-right: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--red);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.4); }
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+  /* HERO */
+  .hero { padding: 120px 0 80px; position: relative; border-bottom: 2px solid var(--ink); }
+  .hero-topline {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 24px; align-items: center;
+    margin-bottom: 50px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mid);
+  }
+  .hero-topline-center {
+    color: var(--red); border: 1px solid var(--red);
+    padding: 4px 12px; font-weight: 700;
+  }
+  .hero-topline-right { text-align: right; }
+
+  h1.hero-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 132px);
+    line-height: 0.84; letter-spacing: -0.04em;
+    color: var(--ink); text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  h1.hero-title .red { color: var(--red); }
+  h1.hero-title .slash { color: var(--ink-mid); font-weight: 400; }
+
+  .hero-bottom {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+    padding-top: 32px; border-top: 1px solid var(--rule);
+  }
+  .hero-sub {
+    font-size: 17px; line-height: 1.55;
+    max-width: 520px; color: var(--ink-soft);
+  }
+  .hero-sub strong { font-weight: 600; color: var(--ink); }
+  .hero-sub p + p { margin-top: 14px; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--ink);
+  }
+  .hero-stat {
+    padding: 18px 16px;
+    border-right: 1px solid var(--ink);
+    background: var(--paper-deep);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat .num {
+    font-family: 'Archivo', sans-serif;
+    font-size: 32px; font-weight: 800;
+    line-height: 1; letter-spacing: -0.03em;
+    color: var(--red); display: block; margin-bottom: 4px;
+  }
+  .hero-stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid);
+  }
+
+  /* SECTIONS */
+  section { padding: 90px 0; border-top: 1px solid var(--rule); position: relative; }
+  .section-header {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 24px; align-items: center;
+    margin-bottom: 36px; padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800; font-size: 14px; letter-spacing: 0.05em;
+    color: var(--paper); background: var(--ink); padding: 6px 12px;
+  }
+  .section-num .red { color: var(--red); }
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink);
+  }
+  .section-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mid);
+  }
+  h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4.2vw, 58px);
+    line-height: 0.94; letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin-bottom: 20px; max-width: 900px; color: var(--ink);
+  }
+  h2 .red { color: var(--red); }
+  h2 .slash { color: var(--ink-mid); font-weight: 400; }
+  .lede {
+    font-size: 17px; line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 720px; margin-bottom: 40px;
+  }
+  .lede strong { font-weight: 600; color: var(--ink); }
+
+  /* TOOL CARD GRID */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+  }
+  .tool-card {
+    position: relative;
+    padding: 28px 26px 24px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    transition: background 0.2s ease;
+  }
+  .tool-card:hover { background: var(--paper-deep); }
+  .tool-card:nth-child(3n) { border-right: none; }
+  .tool-card:nth-last-child(-n+3) { border-bottom: none; }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--red);
+    border-left: 2px solid var(--red);
+  }
+  .tool-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .tool-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-mid);
+    flex-shrink: 0;
+  }
+  .tool-tag.in-house { color: var(--red); }
+  .tool-tag.external { color: var(--sky); }
+
+  .tool-name {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .tool-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .tool-what {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 6px;
+  }
+  .tool-desc {
+    font-size: 13.5px; line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .tool-desc strong { font-weight: 600; color: var(--ink); }
+
+  .tool-why {
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 14px;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .tool-why-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-mid);
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+  .tool-why-val {
+    font-size: 13px; line-height: 1.5;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* THEMED-SISTER LIST */
+  .sister-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .sister-pill {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* CLOSING THESIS */
+  .closing {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 4px solid var(--red);
+    padding: 80px 0 60px;
+  }
+  .closing .section-header { border-bottom-color: rgba(237, 231, 220, 0.4); }
+  .closing .section-num { background: var(--paper); color: var(--ink); }
+  .closing .section-title { color: var(--paper); }
+  .closing .section-ref { color: rgba(237, 231, 220, 0.55); }
+  .closing h2 { color: var(--paper); max-width: 1100px; }
+  .closing h2 .slash { color: rgba(237, 231, 220, 0.5); }
+
+  .closing-stack {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; margin-top: 36px;
+  }
+  .closing-stack p {
+    color: rgba(237, 231, 220, 0.85);
+    font-size: 15px; line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .closing-stack p strong { color: var(--paper); font-weight: 600; }
+
+  .thesis-banner {
+    margin-top: 40px;
+    padding: 32px 40px;
+    background: var(--paper);
+    color: var(--ink);
+    border-left: 6px solid var(--red);
+  }
+  .thesis-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 10px;
+  }
+  .thesis-banner h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .thesis-banner h3 .red { color: var(--red); }
+  .thesis-banner p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; max-width: 920px; }
+
+  footer {
+    background: var(--ink); color: var(--paper);
+    border-top: 1px solid rgba(237, 231, 220, 0.15);
+    padding: 28px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .footer-grid {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; flex-wrap: wrap;
+    color: rgba(237, 231, 220, 0.55);
+  }
+  .footer-grid .red { color: var(--red); font-weight: 700; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+    .tool-card:nth-child(3n) { border-right: 1px solid var(--rule); }
+    .tool-card:nth-child(2n) { border-right: none; }
+    .tool-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
+    .tool-card:nth-last-child(-n+2) { border-bottom: none; }
+  }
+  @media (max-width: 760px) {
+    .container { padding: 0 20px; }
+    .topbar { padding: 10px 16px; font-size: 9px; }
+    .topbar-left, .topbar-right { gap: 10px; }
+    .topbar-right span:last-child { display: none; }
+    .hero { padding: 90px 0 60px; }
+    .hero-topline { grid-template-columns: 1fr; gap: 12px; }
+    .hero-topline-right { text-align: left; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 32px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .hero-stat { border-right: none; border-bottom: 1px solid var(--ink); }
+    .hero-stat:last-child { border-bottom: none; }
+    .section-header { grid-template-columns: auto 1fr; }
+    .section-ref { display: none; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .tool-card { border-right: none !important; border-bottom: 1px solid var(--rule) !important; }
+    .tool-card:last-child { border-bottom: none !important; }
+    .sister-list { grid-template-columns: repeat(2, 1fr); }
+    .closing-stack { grid-template-columns: 1fr; gap: 28px; }
+    .thesis-banner { padding: 24px 22px; }
+    .footer-grid { gap: 12px; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ TOPBAR ══════════════ -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-brand"><span class="pulse-dot"></span> GR-CLINIC</span>
+    <span>// THE TOOLKIT</span>
+  </div>
+  <div class="topbar-right">
+    <span>DOC&nbsp;·&nbsp;002</span>
+    <span>REV&nbsp;1.0</span>
+    <span>2026-Q2</span>
+  </div>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-topline">
+      <span>FILE&nbsp;·&nbsp;TOOLKIT-OVERVIEW.HTML</span>
+      <span class="hero-topline-center">CLASSIFICATION&nbsp;·&nbsp;FOR&nbsp;PARTNERS</span>
+      <span class="hero-topline-right">PLAIN-ENGLISH SPEC</span>
+    </div>
+
+    <h1 class="hero-title">
+      ONE FAMILY.<br>
+      <span class="slash">/</span> NINE APPS.<br>
+      <span class="red">ONE PATIENT JOURNEY.</span>
+    </h1>
+
+    <div class="hero-bottom">
+      <div class="hero-sub">
+        <p>This is the entire Golden Ratio Clinics &amp; pharmaceutical toolkit, in plain English. Every piece of software our team uses, owns, or relies on — explained the way we'd explain it to a friend at the kitchen table.</p>
+        <p><strong>No jargon. No marketing.</strong> Just what each tool is, what it does for the clinic, and why we picked it.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num">9</span>
+          <span class="lbl">Apps in the family</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">7</span>
+          <span class="lbl">Built in-house</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">1</span>
+          <span class="lbl">Shared backend</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ §01 — PATIENT-FACING ══════════════ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 01</div>
+      <div class="section-title">// What Patients See · Front Doors</div>
+      <div class="section-ref">3 COMPONENTS</div>
+    </div>
+    <h2>WHAT THE <span class="red">PATIENT</span> ACTUALLY USES.</h2>
+    <p class="lede">A patient never sees Best Practice. They never see Supabase. They land on one of <strong>six websites</strong> we built — pick the one that speaks their language, do a 2-minute eligibility quiz, talk to a nurse, then a doctor. That's it. Here's what each piece does.</p>
+
+    <div class="tool-grid">
+
+      <!-- 01-A · Parent clinic -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Golden Ratio Clinic</div>
+            <div class="tool-domain">goldenratio.clinic · the parent</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// Front-Door Website (Flagship)</div>
+        <div class="tool-desc">The main website. Calm, trustworthy, written for an adult who doesn't want to be marketed to. New patients land here, read what we do, take the quiz, and book a <strong>free</strong> consult with a doctor. This is the canonical brand — what our referrers and search results point at.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">One serious, professional front door for everyone who already knows what they're looking for.</div>
+        </div>
+      </div>
+
+      <!-- 01-B · Themed sisters -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">The Sisters</div>
+            <div class="tool-domain">5 themed sister clinics</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// Front-Doors for Specific Communities</div>
+        <div class="tool-desc">Same clinical service underneath, but each site is written in the voice of a specific patient community. Someone hunting for help with insomnia at 2am should land on a site that sounds like it gets them — not corporate stock photos and forced smiles.</div>
+        <div class="sister-list">
+          <div class="sister-pill">Neko</div>
+          <div class="sister-pill">Casa</div>
+          <div class="sister-pill">Lickies</div>
+          <div class="sister-pill">Wealth<br>Monday</div>
+          <div class="sister-pill">Quiet<br>Hours</div>
+        </div>
+        <div class="tool-why" style="margin-top: 18px;">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">A patient finds you when the language matches their life. Five doors, one clinic.</div>
+        </div>
+      </div>
+
+      <!-- 01-C · Shared journey -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Patient Flow</div>
+            <div class="tool-domain">shared across all 6 sites</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// The Journey From Click to Care</div>
+        <div class="tool-desc">No matter which site a patient enters from, the journey is the same: <strong>quiz → nurse pre-screen → free doctor consult → e-prescription → pharmacy dispense → follow-ups.</strong> Built once, runs everywhere. Patient data flows into one shared backend so every clinician sees the full picture.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Six front doors don't matter if the care isn't consistent. The flow makes sure it is.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ §02 — BEHIND THE SCENES ══════════════ -->
+<section style="background: var(--paper-deep);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 02</div>
+      <div class="section-title">// What the Team Uses · Engine Room</div>
+      <div class="section-ref">3 COMPONENTS</div>
+    </div>
+    <h2>WHAT THE <span class="red">TEAM</span> RUNS THE CLINIC ON.</h2>
+    <p class="lede">Once a patient has booked, the work that keeps the clinic legal, safe, and well-stocked happens in three pieces of software. One we built ourselves; two are best-in-class third-party tools chosen for compliance and clinician familiarity.</p>
+
+    <div class="tool-grid">
+
+      <!-- 02-A · Pharmabackend -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Pharmabackend</div>
+            <div class="tool-domain">our pharmaceutical operations brain</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// Wholesale + Inventory + Pharmacy Portal</div>
+        <div class="tool-desc">A B2B portal where dispensing pharmacies see our live S4/S8 cannabis catalogue, check stock, place wholesale orders, and run on credit terms. It's the engine that keeps medication moving from us → pharmacy → patient — without a third-party wholesaler in the middle.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Owning the supply rhythm. Nobody clips our margin or holds our scripts hostage.</div>
+        </div>
+      </div>
+
+      <!-- 02-B · Best Practice -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Best Practice</div>
+            <div class="tool-domain">bpsoftware.net · clinical EMR</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// The Doctor's Notebook</div>
+        <div class="tool-desc">Australia's most-used clinical record system. Doctors write consult notes here, generate e-prescriptions, manage medical histories, and stay audit-ready. It's the legal source of truth for every clinical interaction in the clinic.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">It's what real Australian clinics use. Doctors already know it. AHPRA and TGA audits trust it.</div>
+        </div>
+      </div>
+
+      <!-- 02-C · Compliance & Audit Trail -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Compliance Layer</div>
+            <div class="tool-domain">TGA · AHPRA · State S8</div>
+          </div>
+          <div class="tool-tag in-house">IN-HOUSE</div>
+        </div>
+        <div class="tool-what">// The Paper Trail That Keeps Us Audit-Ready</div>
+        <div class="tool-desc">Custom workflow built into our apps that handles TGA Authorised Prescriber records, SAS-B notifications, state Schedule 8 permits, monthly quantity limits, interval periods, and the dispensing pharmacy's drug register. Every script we write generates a clean, time-stamped paper trail.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">In a market where regulators are actively investigating clinics, our paperwork passes an audit on a Tuesday morning.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ §03 — THE PLUMBING ══════════════ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 03</div>
+      <div class="section-title">// What Powers It All · The Plumbing</div>
+      <div class="section-ref">3 COMPONENTS</div>
+    </div>
+    <h2>WHAT MAKES <span class="red">EVERYTHING</span> ACTUALLY WORK.</h2>
+    <p class="lede">Three pieces of infrastructure sit underneath the whole stack. They're invisible to patients and largely invisible to the clinical team — but every patient interaction, every prescription, every site update flows through them.</p>
+
+    <div class="tool-grid">
+
+      <!-- 03-A · Supabase -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Supabase</div>
+            <div class="tool-domain">supabase.com · database &amp; auth</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// The Memory of the Clinic</div>
+        <div class="tool-desc">Where every patient record, intake form, screening question, follow-up, and dispense event is stored. Also handles patient logins. <strong>One backend, many front-doors</strong> — every site in the family talks to the same Supabase, so a patient's record is the same whether they came in via Neko or Quiet Hours.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Open-source, encrypted at rest, hosted in compliant regions. Fast to build on, no vendor lock-in.</div>
+        </div>
+      </div>
+
+      <!-- 03-B · Vercel -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Vercel</div>
+            <div class="tool-domain">vercel.com · hosting &amp; deploys</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// Where the Websites Actually Live</div>
+        <div class="tool-desc">Every code change deploys automatically. Every change gets a private preview URL before going live, so we can test changes safely. A global CDN means a patient in Perth loads a site as fast as one in Sydney. Each clinic site has its own Vercel project.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Zero-friction deploys. We ship improvements in minutes, not weeks. Roll back in one click if needed.</div>
+        </div>
+      </div>
+
+      <!-- 03-C · GitHub -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">GitHub</div>
+            <div class="tool-domain">github.com · code &amp; history</div>
+          </div>
+          <div class="tool-tag external">EXTERNAL</div>
+        </div>
+        <div class="tool-what">// Where Every Line of Code Lives</div>
+        <div class="tool-desc">Every app in the family has its own repository. Every change to every site is recorded — who made it, when, and why. If a developer leaves, the work doesn't. If something breaks, we can see exactly what changed and roll it back.</div>
+        <div class="tool-why">
+          <div class="tool-why-lbl">WHY</div>
+          <div class="tool-why-val">Industry standard. Free at our scale. Any developer we hire already knows it.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CLOSING ══════════════ -->
+<section class="closing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 04</div>
+      <div class="section-title">// Closing · Why It All Fits</div>
+      <div class="section-ref">END OF DOC</div>
+    </div>
+    <h2>NOT A PILE OF APPS. <br><span class="slash">/</span> A <span class="red">CLINIC.</span></h2>
+
+    <div class="closing-stack">
+      <div>
+        <p>Most cannabis clinics in Australia are bolted-together piles of stuff. A WordPress site here, a SaaS booking tool there, a third-party EMR no-one customised, a wholesaler who controls their own catalogue. <strong>It works until it doesn't</strong> — and when AHPRA shows up, the seams show.</p>
+        <p>What we've built is different. Every front-door speaks to the same backend. Every script generates the same paper trail. Every code change is reviewed and reversible. The supply chain runs through software we own.</p>
+      </div>
+      <div>
+        <p>We didn't build all of this because we love software. We built it because <strong>that's what it takes to run a real medicinal cannabis clinic in Australia in 2026</strong> — patient-first, compliance-first, sustainable.</p>
+        <p>If you're reading this as a prospective partner: this is what you'd be partnering with. Not a pitch deck. A working system, with the source code already on disk and the deploys already live.</p>
+      </div>
+    </div>
+
+    <div class="thesis-banner">
+      <div class="thesis-label">// THE POINT</div>
+      <h3>The toolkit isn't the asset. <span class="red">The flow is.</span></h3>
+      <p>Any clinic can buy software. Very few have wired it together so a patient can find the right door, get screened by a nurse, see a doctor for free, get a script that's audit-ready, and have their medication dispensed by a pharmacy running on our own wholesale platform — all within hours, all with one shared record. That's the system. The apps just make it possible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <span><span class="red">GR-CLINIC</span> · TOOLKIT OVERVIEW · DOC 002 · REV 1.0</span>
+      <span>PREPARED FOR PROSPECTIVE PARTNERS</span>
+      <span>2026 · CONFIDENTIAL</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
