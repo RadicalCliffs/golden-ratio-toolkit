@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>THE TOOLKIT / GOLDEN RATIO CLINICS</title>
+<title>THE TOOLKIT &amp; ENGAGEMENT AGREEMENT / GOLDEN RATIO CLINICS</title>
 <meta name="description" content="A plain-English overview of every app and tool inside the Golden Ratio Clinics & pharmaceutical family — what each one is for, and why we chose it.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -800,6 +800,161 @@
     .thesis-banner { padding: 24px 22px; }
     .footer-grid { gap: 12px; font-size: 9px; }
   }
+
+  /* ── ENGAGEMENT / PROFIT-SHARE AGREEMENT ── */
+  .contract-doc {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    margin-top: 28px;
+  }
+  .contract-doc-head {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 2px solid var(--red);
+    padding: 30px 34px 26px;
+  }
+  .contract-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 14px;
+  }
+  .contract-doc-head h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 0.92; letter-spacing: -0.03em;
+    text-transform: uppercase; color: var(--paper);
+  }
+  .contract-doc-head h3 .red { color: var(--red); }
+  .contract-doc-head .sub {
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(237, 231, 220, 0.6);
+  }
+
+  .contract-parties {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+  .party {
+    padding: 22px 34px;
+    border-right: 1px solid var(--rule);
+    background: var(--paper-deep);
+  }
+  .party:last-child { border-right: none; }
+  .party-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 8px;
+  }
+  .party-name {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800; font-size: 19px;
+    letter-spacing: -0.01em; color: var(--ink);
+    margin-bottom: 6px; text-transform: uppercase;
+  }
+  .party-detail { font-size: 12.5px; line-height: 1.5; color: var(--ink-mid); }
+
+  .contract-body { padding: 8px 34px; }
+  .recital {
+    padding: 22px 0 20px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .recital-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ochre); margin-bottom: 10px;
+  }
+  .recital p { font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+  .recital strong { color: var(--ink); font-weight: 600; }
+  .recital .amount, .clause-body .amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; color: var(--red); white-space: nowrap;
+  }
+
+  .clause {
+    display: grid; grid-template-columns: 50px 1fr;
+    gap: 18px; align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .clause:last-of-type { border-bottom: none; }
+  .clause-num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800; font-size: 15px;
+    color: var(--paper); background: var(--ink);
+    padding: 7px 0; text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .clause-num.key { background: var(--red); }
+  .clause-body h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 9px;
+  }
+  .clause-body p { font-size: 13.5px; line-height: 1.65; color: var(--ink-soft); }
+  .clause-body p + p { margin-top: 9px; }
+  .clause-body strong { color: var(--ink); font-weight: 600; }
+
+  .contract-exec {
+    background: var(--paper-deep);
+    border-top: 2px solid var(--ink);
+    padding: 30px 34px 34px;
+  }
+  .contract-exec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-mid); margin-bottom: 24px;
+  }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .sig-mark {
+    font-family: 'Segoe Script', 'Brush Script MT', 'Snell Roundhand', cursive;
+    font-size: 33px; line-height: 1; color: var(--ink);
+    padding: 8px 0 10px; min-height: 50px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 14px;
+    display: flex; align-items: flex-end;
+  }
+  .sig-field {
+    display: grid; grid-template-columns: 78px 1fr;
+    gap: 12px; padding: 6px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .sig-field:last-child { border-bottom: none; }
+  .sig-field .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mid); padding-top: 2px;
+  }
+  .sig-field .v { font-size: 12.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+  .sig-field .v strong { font-weight: 700; }
+
+  .contract-note {
+    margin-top: 24px; padding: 16px 20px;
+    background: var(--ink); color: rgba(237, 231, 220, 0.78);
+    border-left: 3px solid var(--ochre);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; line-height: 1.65; letter-spacing: 0.05em;
+  }
+  .contract-note strong { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    .contract-parties, .sig-grid { grid-template-columns: 1fr; }
+    .party { border-right: none; border-bottom: 1px solid var(--rule); }
+    .party:last-child { border-bottom: none; }
+    .clause { grid-template-columns: 40px 1fr; gap: 12px; }
+    .contract-doc-head, .party, .contract-body, .contract-exec {
+      padding-left: 20px; padding-right: 20px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -812,7 +967,7 @@
   </div>
   <div class="topbar-right">
     <span>DOC&nbsp;·&nbsp;002</span>
-    <span>REV&nbsp;1.0</span>
+    <span>REV&nbsp;2.0</span>
     <span>2026-Q2</span>
   </div>
 </div>
@@ -822,7 +977,7 @@
   <div class="container">
     <div class="hero-topline">
       <span>FILE&nbsp;·&nbsp;TOOLKIT-OVERVIEW.HTML</span>
-      <span class="hero-topline-center">CLASSIFICATION&nbsp;·&nbsp;FOR&nbsp;PARTNERS</span>
+      <span class="hero-topline-center">CLASSIFICATION&nbsp;·&nbsp;EXECUTED&nbsp;AGREEMENT</span>
       <span class="hero-topline-right">PLAIN-ENGLISH SPEC</span>
     </div>
 
@@ -1330,11 +1485,130 @@
   </div>
 </section>
 
+<!-- ══════════════ §05 — ENGAGEMENT & PROFIT-SHARE AGREEMENT ══════════════ -->
+<section class="contract">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num"><span class="red">§</span> 05</div>
+      <div class="section-title">// Engagement &amp; Profit-Share Agreement</div>
+      <div class="section-ref">EXECUTED · BINDING</div>
+    </div>
+    <h2>THE <span class="red">AGREEMENT</span> BEHIND THE BUILD.</h2>
+    <p class="lede">Everything above describes what was built. This section formalises the arrangement under which it was built — the prior understanding between the Contractor and the Company, now restated in writing as a single binding agreement and <strong>executed by both parties</strong>. Because this document already sets out the scope of the work, the parties agreed it was best to repurpose it to stand as that formal record.</p>
+
+    <div class="contract-doc">
+      <div class="contract-doc-head">
+        <div class="contract-kicker">// Follow-On Engagement Deed · Restating the Prior Arrangement</div>
+        <h3>SETUP, BUILD &amp; <span class="red">PROFIT-SHARE</span> AGREEMENT</h3>
+        <div class="sub">Golden Ratio Clinics Pty Ltd · ACN 697 157 565 &nbsp;·&nbsp; Dated &amp; Executed 27 March 2026 · Sydney, NSW</div>
+      </div>
+
+      <div class="contract-parties">
+        <div class="party">
+          <div class="party-role">Party A · The Contractor</div>
+          <div class="party-name">Maximillian Matthews</div>
+          <div class="party-detail">Independent consultant engaged to design, build and establish the Company's digital &amp; operational infrastructure (the "Toolkit" described in §01–§03).</div>
+        </div>
+        <div class="party">
+          <div class="party-role">Party B · The Company</div>
+          <div class="party-name">Golden Ratio Clinics Pty Ltd</div>
+          <div class="party-detail">ACN 697 157 565 · Registered office Level 14, 60 Margaret Street, Sydney NSW 2000. Principal place of business Unit 2, 104 Old Pittwater Road, Brookvale NSW 2100. Acting by its director, Quentin Leon Tetz.</div>
+        </div>
+      </div>
+
+      <div class="contract-body">
+
+        <div class="recital">
+          <div class="recital-label">// Background</div>
+          <p>Around the time the Company was being established, the Contractor and Mr Quentin Tetz (for the Company then being formed) reached an informal arrangement: the Contractor would help get Golden Ratio Clinics set up — building its clinic front-doors, patient flow, pharmaceutical back-end, compliance tooling and supporting infrastructure — in exchange for a setup fee of <span class="amount">$8,000 AUD</span> and an ongoing <strong>7% profit share</strong>. The Company made that payment in <strong>late March 2026 (on 27 March 2026)</strong>, transferring around <span class="amount">$11,000 AUD</span> in total — the $8,000 fee plus incidentals the Contractor used to sign up for and pay the Company's tools on its behalf. The Contractor has since delivered that work, as set out in §01–§04 above. The parties now wish to record and formalise that arrangement in writing, and have agreed to repurpose this document to serve as the formal contract.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num">1</div>
+          <div class="clause-body">
+            <h4>Scope of Engagement</h4>
+            <p>The Contractor was engaged to design, build, configure and deploy the Company's complete digital and operational toolkit — the flagship and sister clinic front-doors, the unified patient login and patient flow, the Pharmabackend wholesale / inventory platform, the compliance layer, and the underlying Supabase, Vercel and GitHub infrastructure — substantially as described in §01 to §03 of this document.</p>
+            <p>The Contractor further agreed to <strong>establish and configure the Company's third-party technical accounts on its behalf</strong> (hosting, database, domains, version control and AI tooling), the directors not being positioned to set these up themselves.</p>
+          </div>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num">2</div>
+          <div class="clause-body">
+            <h4>Setup Fee &amp; Incidentals · ~$11,000 AUD (Paid 27 March 2026)</h4>
+            <p>On <strong>27 March 2026</strong> the Company transferred the Contractor a total of approximately <span class="amount">$11,000 AUD</span>, comprising the <span class="amount">$8,000 AUD</span> setup fee plus approximately <span class="amount">$3,000 AUD</span> in incidentals. The Contractor <strong>acknowledges receipt of these amounts in full</strong>.</p>
+            <p>The incidentals were transferred to the Contractor expressly so that the Contractor could <strong>register, sign up for and pay for the Company's own third-party accounts and subscriptions on the Company's behalf</strong> (for example hosting, database, domains and AI tooling), the directors not being technically placed to do so. Those amounts were spent for the Company's benefit; the $8,000 is the Contractor's setup fee for the work itself.</p>
+          </div>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num key">3</div>
+          <div class="clause-body">
+            <h4>Profit Share · 7% of Net Profit, Paid Quarterly</h4>
+            <p>In addition to the setup fee, the Company will pay the Contractor a profit-share entitlement equal to <strong>7% of the Company's net profit</strong>, paid as a <strong>bonus every three (3) months</strong> — calculated on the Company's net profit for each completed quarter and paid in arrears within a reasonable time after the quarter closes.</p>
+            <p>For this purpose, "net profit" means the Company's income for the quarter less its operating expenses for that quarter, determined in good faith from the Company's accounts. The profit share accrues from the <strong>Effective Date of 27 March 2026</strong> and continues until it converts to equity under clause 4.</p>
+          </div>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num key">4</div>
+          <div class="clause-body">
+            <h4>Conversion to Equity After 2 Years</h4>
+            <p>On the <strong>second anniversary of the Effective Date — 27 March 2028</strong> — the Contractor's 7% profit-share entitlement <strong>converts into a 7% equity interest</strong> in Golden Ratio Clinics Pty Ltd; that is, a 7% shareholding in the Company.</p>
+            <p>On conversion, the Company and its directors will do everything reasonably necessary to issue or transfer that shareholding to the Contractor and to update the Company's register of members. From that point the Contractor holds the rights of a 7% shareholder, and the quarterly profit-share bonus is replaced by the Contractor's entitlements as a member of the Company.</p>
+          </div>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num">5</div>
+          <div class="clause-body">
+            <h4>Deliverables &amp; Intellectual Property</h4>
+            <p>The software, sites, configurations and accounts built or established for the Company under this engagement are the Company's property. The Contractor assigns to the Company all intellectual property rights in the bespoke deliverables, while retaining the right to reuse generic skills, techniques and non-Company-specific components in other work.</p>
+          </div>
+        </div>
+
+        <div class="clause">
+          <div class="clause-num">6</div>
+          <div class="clause-body">
+            <h4>Status, Confidentiality &amp; Governing Law</h4>
+            <p>Until the equity conversion in clause 4, the Contractor acts as an independent contractor — not an employee or partner. Each party will keep the other's confidential information confidential. This agreement is governed by the laws of <strong>New South Wales, Australia</strong>, and records the entire understanding between the parties on this engagement, superseding the earlier informal arrangement it formalises.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contract-exec">
+        <div class="contract-exec-label">// Executed as an Agreement</div>
+        <div class="sig-grid">
+
+          <div class="sig-block">
+            <div class="sig-mark">Maximillian&nbsp;Matthews</div>
+            <div class="sig-field"><span class="k">Signed</span><span class="v"><strong>Maximillian Matthews</strong></span></div>
+            <div class="sig-field"><span class="k">Capacity</span><span class="v">The Contractor</span></div>
+            <div class="sig-field"><span class="k">Date</span><span class="v">27 March 2026</span></div>
+          </div>
+
+          <div class="sig-block">
+            <div class="sig-mark">Quentin&nbsp;Tetz</div>
+            <div class="sig-field"><span class="k">Signed</span><span class="v"><strong>Quentin Leon Tetz</strong></span></div>
+            <div class="sig-field"><span class="k">Capacity</span><span class="v">Director, for &amp; on behalf of Golden Ratio Clinics Pty Ltd (ACN 697 157 565)</span></div>
+            <div class="sig-field"><span class="k">Date</span><span class="v">27 March 2026</span></div>
+          </div>
+
+        </div>
+        <div class="contract-note">
+          <strong>For the record:</strong> this agreement restates and formalises the prior arrangement between the parties dating from the Company's establishment, and is intended to be legally binding on both parties on execution. Each party should retain a copy and seek independent legal advice on any matter they are unsure of.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════ CLOSING ══════════════ -->
 <section class="closing">
   <div class="container">
     <div class="section-header">
-      <div class="section-num"><span class="red">§</span> 05</div>
+      <div class="section-num"><span class="red">§</span> 06</div>
       <div class="section-title">// Closing · Why It All Fits</div>
       <div class="section-ref">END OF DOC</div>
     </div>
@@ -1363,8 +1637,8 @@
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <span><span class="red">GR-CLINIC</span> · TOOLKIT OVERVIEW · DOC 002 · REV 1.0</span>
-      <span>PREPARED FOR PROSPECTIVE PARTNERS</span>
+      <span><span class="red">GR-CLINIC</span> · TOOLKIT + ENGAGEMENT AGREEMENT · DOC 002 · REV 2.0</span>
+      <span>EXECUTED BY THE PARTIES</span>
       <span>2026 · CONFIDENTIAL</span>
     </div>
   </div>
